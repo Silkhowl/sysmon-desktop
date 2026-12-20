@@ -1,0 +1,6 @@
+*.log
+*.pid
+*.cache
+*.state
+conky.conf
+.DS_Store

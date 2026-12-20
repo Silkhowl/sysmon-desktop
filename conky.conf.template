@@ -1,0 +1,47 @@
+-- SysMon Desktop - Configurazione Conky (generata/adattata da start.sh)
+conky.config = {
+    -- Aggiornamento leggero (3 secondi = carico CPU trascurabile)
+    update_interval = 3.0,
+    total_run_times = 0,
+    cpu_avg_samples = 2,
+    net_avg_samples = 2,
+    no_buffers = true,
+    double_buffer = true,
+    text_buffer_size = 2048,
+
+    -- Posizionamento a destra sul desktop
+    alignment = 'top_right',
+    gap_x = 20,
+    gap_y = 40,
+    minimum_width = 300,
+    maximum_width = 330,
+
+    -- Aspetto minimale e leggibile
+    use_xft = true,
+    font = 'Sans:size=9',
+    xftalpha = 0.9,
+    draw_shades = true,
+    default_shade_color = '000000',
+    draw_outline = false,
+    draw_borders = false,
+    draw_graph_borders = true,
+    border_inner_margin = 12,
+    border_outer_margin = 0,
+
+    -- Sfondo semi-trasparente (funziona sia con compositor che senza)
+    own_window = true,
+    own_window_class = 'ConkySysMon',
+    own_window_title = 'SysMon Desktop',
+    own_window_type = '__OWN_WINDOW_TYPE__',
+    own_window_transparent = false,
+    own_window_argb_visual = __ARGB_VISUAL__,
+    own_window_argb_value = __ARGB_VALUE__,
+    own_window_colour = '12161E',
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    __WAYLAND_BLOCK__
+    __LUA_BLOCK__
+};
+
+conky.text = [[
+${execpi 3 __METRICS_SCRIPT__}
+]];
